@@ -7,11 +7,13 @@ export default function TextForm(props) {
   const handleUpClick = () => {
     let newText = text.toUpperCase();
     setText(newText);
+    props.showAlert("Converted to Uppercase", "success");
   };
 
   const handleLowClick = () => {
     let newText = text.toLowerCase();
     setText(newText);
+    props.showAlert("Converted to Lowercase", "success");
   };
 
   const inverseCase = (str) =>
@@ -21,6 +23,7 @@ export default function TextForm(props) {
 
   const handleInverseClick = () => {
     setText(inverseCase(text));
+    props.showAlert("Text inverted", "success");
   };
 
   const alternatingCase = (str) => {
@@ -40,6 +43,7 @@ export default function TextForm(props) {
 
   const handleAlternatingClick = () => {
     setText(alternatingCase(text));
+    props.showAlert("Alternating case applied", "success");
   };
 
   const handleOnChange = (event) => {
@@ -107,28 +111,32 @@ export default function TextForm(props) {
           ></textarea>
         </div>
         <button
-          className="btn btn-primary mx-2"
+          className="btn btn-primary mx-2 my-2"
+          disabled={text.length===0}
           style={darkButtonStyle}
           onClick={handleUpClick}
         >
           Convert to Uppercase
         </button>
         <button
-          className="btn btn-primary mx-2"
+          className="btn btn-primary mx-2 my-2"
+          disabled={text.length===0}
           style={darkButtonStyle}
           onClick={handleLowClick}
         >
           Convert to Lowercase
         </button>
         <button
-          className="btn btn-primary mx-2"
+          className="btn btn-primary mx-2 my-2"
+          disabled={text.length===0}
           style={darkButtonStyle}
           onClick={handleInverseClick}
         >
           Inverse Case
         </button>
         <button
-          className="btn btn-primary my-2"
+          className="btn btn-primary mx-2 my-2"
+          disabled={text.length===0}
           style={darkButtonStyle}
           onClick={handleAlternatingClick}
         >
@@ -142,9 +150,9 @@ export default function TextForm(props) {
       >
         <h1>Your text summary</h1>
         <p>{wordCount} words and {charCount} characters</p>
-        <p>{0.008 * text.split(' ').length} Minutes read</p>
+        <p>{0.008 * text.split(' ').filter((element)=>{return element.length!==0}).length} Minutes read</p>
         <h2>Preview</h2>
-        <p>{text.length > 0 ? text : 'Enter something to preview it here'}</p>
+        <p>{text.length > 0 ? text : 'Nothing to preview!'}</p>
       </div>
     </>
   );

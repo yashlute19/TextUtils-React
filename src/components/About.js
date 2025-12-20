@@ -4,12 +4,11 @@ export default function About(props) {
   const myStyle = {
     color: props.mode === 'dark' ? 'white' : '#182b49',
     backgroundColor: props.mode === 'dark' ? '#111' : 'white',
-    border: props.mode === 'dark' ? '1px solid white' : '1px solid #182b49',
   };
 
   return (
-    <div className="container my-3 py-3" style={myStyle}>
-      <h1 className="my-3">About TextUtils</h1>
+    <div className="container" >
+      <h1 className="my-3" style={{color: props.mode === 'dark' ? 'white' : '#182b49'}}>About TextUtils</h1>
 
       <div className="accordion" id="accordionExample" style={myStyle}>
         {/* Section 1 */}
@@ -23,8 +22,9 @@ export default function About(props) {
               data-bs-target="#sectionOne"
               aria-expanded="true"
               aria-controls="sectionOne"
-            >
+            ><strong>
               What is TextUtils?
+              </strong>
             </button>
           </h2>
           <div
@@ -53,7 +53,7 @@ export default function About(props) {
               aria-expanded="false"
               aria-controls="sectionTwo"
             >
-              Why use TextUtils?
+              <strong>Why use TextUtils?</strong>
             </button>
           </h2>
           <div
@@ -82,7 +82,7 @@ export default function About(props) {
               aria-expanded="false"
               aria-controls="sectionThree"
             >
-              Features of TextUtils
+              <strong>Features of TextUtils</strong>
             </button>
           </h2>
           <div
